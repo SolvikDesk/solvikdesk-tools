@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Hourly Rate Calculator — Free &amp; Private | SolvikDesk</title>
+<meta name="description" content="Work out the minimum hourly and day rate you need to hit your take-home income goal. Free freelance rate calculator with tax, expenses and time off — no sign-up.">
+<meta name="theme-color" content="#18181B">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://solvikdesk.github.io/solvikdesk-tools/rate-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolvikDesk Free Tools">
+<meta property="og:title" content="Freelance Hourly Rate Calculator — Free &amp; Private | SolvikDesk">
+<meta property="og:description" content="Find the minimum hourly and day rate that hits your take-home goal — with tax, business expenses and real time off. Free, private, browser-only.">
+<meta property="og:url" content="https://solvikdesk.github.io/solvikdesk-tools/rate-calculator.html">
+<meta property="og:image" content="https://solvikdesk.github.io/solvikdesk-tools/assets/preview_rate_calc.png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="SolvikDesk freelance hourly and day rate calculator showing a live rate breakdown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Freelance Hourly Rate Calculator — Free &amp; Private | SolvikDesk">
+<meta name="twitter:description" content="Find the minimum hourly and day rate that hits your take-home goal — with tax, business expenses and real time off. Free, private, browser-only.">
+<meta name="twitter:image" content="https://solvikdesk.github.io/solvikdesk-tools/assets/preview_rate_calc.png">
+
+<link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SolvikDesk Free Freelance Hourly & Day Rate Calculator",
+  "url": "https://solvikdesk.github.io/solvikdesk-tools/rate-calculator.html",
+  "description": "Free freelance hourly rate calculator. Enter your target take-home income, tax rate, business expenses, weeks off and billable hours to get your minimum hourly rate, day rate, monthly and gross annual revenue, with a visual breakdown.",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Rate calculator",
+  "operatingSystem": "Any modern web browser (desktop and mobile)",
+  "browserRequirements": "Requires JavaScript. Runs entirely in your browser.",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Minimum hourly rate from target take-home income",
+    "Day rate based on an 8-hour billable day",
+    "Monthly and gross annual revenue needed",
+    "Visual breakdown: take-home vs tax vs expenses",
+    "Copy-ready rate breakdown text",
+    "Billable-hours utilization scenarios",
+    "Six currencies: USD, EUR, GBP, CAD, AUD, JPY"
+  ],
+  "publisher": { "@type": "Organization", "name": "SolvikDesk", "url": "https://solvikdesk.github.io/solvikdesk-tools/" },
+  "isPartOf": { "@type": "WebSite", "name": "SolvikDesk Free Tools", "url": "https://solvikdesk.github.io/solvikdesk-tools/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate my freelance hourly rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Add up the annual business expenses and the pre-tax profit you need (target take-home divided by 1 minus your tax rate). Divide that gross revenue by your real billable hours for the year: billable hours per week times working weeks (52 minus unpaid weeks off). That gives your minimum hourly rate; multiply by 8 for a full billable day." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I charge an hourly rate or a day rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Day rates are simpler for longer projects and reduce clock-watching. This calculator sets the day rate to 8 billable hours of your hourly floor. Whatever you quote, both numbers are a minimum — never quote below them." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator include VAT or GST?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. VAT/GST is usually added on top of your fee and is not your income, so it is left out. Enter your income tax and self-employment tax rate in the tax field instead." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data saved or sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The inputs live only in this page while you use it. Nothing is stored, uploaded or tracked, and reloading resets the calculator to its defaults." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the rate calculator</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="SolvikDesk Free Tools — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#18181B"/><rect x="7" y="7.5" width="4" height="17" rx="1.2" fill="#4F46E5"/><rect x="14" y="9" width="11.5" height="2.6" rx="1.3" fill="#FAFAFA"/><rect x="14" y="14.7" width="8.5" height="2.6" rx="1.3" fill="#FAFAFA" opacity=".85"/><rect x="14" y="20.4" width="6" height="2.6" rx="1.3" fill="#FAFAFA" opacity=".7"/></svg>
+      <span class="brand-name">SolvikDesk</span>
+      <span class="brand-tag">Free Tools</span>
+    </a>
+    <nav class="tabs" aria-label="Free tools">
+      <a class="tab" href="index.html">Invoice Generator</a>
+      <a class="tab is-active" href="rate-calculator.html" aria-current="page">Rate Calculator</a>
+      <a class="tab" href="tax-estimator.html">Tax Estimator</a>
+    </nav>
+    <a class="header-cta" data-gumroad href="https://solvikdesk.gumroad.com/l/freelance-os-2027" target="_blank" rel="noopener">FreelanceOS 2027 <span class="arrow" aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container">
+      <p class="kicker">Free tool · Freelance hourly &amp; day rate calculator</p>
+      <h1>What should you <em>actually</em> charge?</h1>
+      <p class="lede">Most freelancers price from the market instead of from the math. Enter the take-home pay you want, your tax rate, business expenses and real time off — this calculator works backwards to the <strong>minimum hourly and day rate</strong> that gets you there.</p>
+      <ul class="hero-points">
+        <li>No sign-up</li>
+        <li>Instant results</li>
+        <li>Copy-ready breakdown</li>
+        <li>6 currencies</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tool-section container" id="calculator" aria-label="Freelance rate calculator">
+    <div class="calc-grid">
+      <!-- Inputs -->
+      <div class="calc-card">
+        <div class="calc-card-head">
+          <h2 class="calc-card-title">Your numbers</h2>
+          <select id="currency" class="calc-select" aria-label="Currency">
+            <option value="USD">USD $</option>
+            <option value="EUR">EUR €</option>
+            <option value="GBP">GBP £</option>
+            <option value="CAD">CAD CA$</option>
+            <option value="AUD">AUD A$</option>
+            <option value="JPY">JPY ¥</option>
+          </select>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-head">
+            <label for="takeHome">Target annual take-home income<span class="label-hint">What you want to keep after tax, before personal savings</span></label>
+            <div class="slider-num slider-num--wide"><span class="unit" data-cur-symbol>$</span><input id="takeHome" type="text" inputmode="decimal" autocomplete="off" value="60,000" aria-label="Target annual take-home income"></div>
+          </div>
+          <input id="takeHomeRange" class="range" type="range" min="0" max="300000" step="1000" value="60000" aria-label="Target annual take-home income slider">
+          <div class="slider-meta"><span id="takeHomeMin">$0</span><span id="takeHomeMax">$300,000</span></div>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-head">
+            <label for="taxRate">Estimated tax rate<span class="label-hint">Share of profit set aside for income tax &amp; self-employment tax</span></label>
+            <div class="slider-num"><input id="taxRate" type="number" min="0" max="60" step="0.5" inputmode="decimal" value="25" aria-label="Estimated tax rate percent"><span class="unit">%</span></div>
+          </div>
+          <input id="taxRange" class="range" type="range" min="0" max="60" step="0.5" value="25" aria-label="Estimated tax rate slider">
+          <div class="slider-meta"><span>0%</span><span>60%</span></div>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-head">
+            <label for="expenses">Monthly business expenses<span class="label-hint">Software, insurance, equipment, accounting, co-working…</span></label>
+            <div class="slider-num slider-num--wide"><span class="unit" data-cur-symbol>$</span><input id="expenses" type="text" inputmode="decimal" autocomplete="off" value="300" aria-label="Monthly business expenses"></div>
+          </div>
+          <input id="expensesRange" class="range" type="range" min="0" max="3000" step="25" value="300" aria-label="Monthly business expenses slider">
+          <div class="slider-meta"><span id="expensesMin">$0</span><span id="expensesMax">$3,000</span></div>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-head">
+            <label for="weeksOff">Unpaid weeks off per year<span class="label-hint">Vacation, sick days and public holidays you won’t bill</span></label>
+            <div class="slider-num"><input id="weeksOff" type="number" min="0" max="20" step="1" inputmode="numeric" value="4" aria-label="Unpaid weeks off per year"><span class="unit">wks</span></div>
+          </div>
+          <input id="weeksRange" class="range" type="range" min="0" max="16" step="1" value="4" aria-label="Unpaid weeks off slider">
+          <div class="slider-meta"><span>0 wks</span><span id="workWeeksMeta">48 working weeks</span></div>
+        </div>
+
+        <div class="slider-field" style="margin-bottom:14px">
+          <div class="slider-head">
+            <label for="billable">Billable hours per week<span class="label-hint">Out of a 40-hour week, most freelancers bill 20–32 hours (50–80%)</span></label>
+            <div class="slider-num"><input id="billable" type="number" min="0" max="40" step="1" inputmode="numeric" value="25" aria-label="Billable hours per week"><span class="unit">hrs</span></div>
+          </div>
+          <input id="billableRange" class="range" type="range" min="5" max="40" step="1" value="25" aria-label="Billable hours per week slider">
+          <div class="range-ticks" aria-hidden="true"><span style="left:42.86%">20 · 50%</span><span style="left:77.14%">32 · 80%</span></div>
+          <div class="slider-meta"><span>5 hrs</span><span id="billableMeta">25 hrs/wk · 1,200 billable hrs/year</span></div>
+        </div>
+
+        <button type="button" id="resetBtn" class="btn btn-ghost btn-sm">Reset to defaults</button>
+      </div>
+
+      <!-- Results -->
+      <div class="result-panel" aria-label="Rate results">
+        <div class="result-top">
+          <span class="result-kicker">Your minimum rate</span>
+          <span class="result-chip">Live result</span>
+        </div>
+        <div class="result-hero">
+          <div>
+            <p class="result-label">Minimum hourly rate</p>
+            <p class="result-big" id="outHourly">—</p>
+            <p class="result-sub" id="outHourlySub">—</p>
+          </div>
+          <div>
+            <p class="result-label">Day rate (8 billable hrs)</p>
+            <p class="result-big result-big--sm" id="outDay">—</p>
+            <p class="result-sub">Per full billable day</p>
+          </div>
+        </div>
+
+        <div class="result-metrics">
+          <div class="metric">
+            <p class="metric-label">Monthly revenue needed</p>
+            <p class="metric-value" id="outMonthly">—</p>
+          </div>
+          <div class="metric">
+            <p class="metric-label">Gross annual revenue needed</p>
+            <p class="metric-value" id="outGross">—</p>
+          </div>
+          <div class="metric">
+            <p class="metric-label">Tax reserve / year</p>
+            <p class="metric-value" id="outTax">—</p>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <div class="breakdown-head">
+            <span class="breakdown-title">Where every revenue dollar goes</span>
+            <span class="breakdown-total" id="outBreakdownTotal">—</span>
+          </div>
+          <div class="bar" id="bar" role="img" aria-label="Revenue breakdown: take-home, tax and expenses">
+            <span class="bar-seg bar-seg--take" id="segTake"></span>
+            <span class="bar-seg bar-seg--tax" id="segTax"></span>
+            <span class="bar-seg bar-seg--exp" id="segExp"></span>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-dot legend-dot--take"></span>Take-home <strong id="legTake">—</strong> <span class="pct" id="legTakePct"></span></span>
+            <span class="legend-item"><span class="legend-dot legend-dot--tax"></span>Tax <strong id="legTax">—</strong> <span class="pct" id="legTaxPct"></span></span>
+            <span class="legend-item"><span class="legend-dot legend-dot--exp"></span>Expenses <strong id="legExp">—</strong> <span class="pct" id="legExpPct"></span></span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-on-dark btn-sm" id="copyBtn">Copy rate breakdown</button>
+          <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+        </div>
+        <p class="result-note"><strong>How it reads:</strong> expenses are covered from revenue first, tax is reserved on profit, and the rest is your take-home. Estimates for planning only — not tax or financial advice.</p>
+      </div>
+    </div>
+
+    <!-- Scenario table -->
+    <div class="scenario-block">
+      <div class="scenario-head">
+        <h3>Same income, different billable hours</h3>
+        <p>How your minimum hourly rate moves as weekly billable hours change.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="scenario">
+          <thead>
+            <tr>
+              <th scope="col">Billable hrs / week</th>
+              <th scope="col">Utilization (40-hr week)</th>
+              <th scope="col">Billable hrs / year</th>
+              <th scope="col">Hourly rate</th>
+              <th scope="col">Day rate (8 hrs)</th>
+            </tr>
+          </thead>
+          <tbody id="scenarioBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Explanations -->
+    <div class="calc-notes">
+      <div class="prose">
+        <h2>How your minimum rate is calculated</h2>
+        <p>Your rate isn’t your old salary divided by 2,080 hours. As a freelancer you pay tax on profit, cover your own software and insurance, and only a share of your working hours are billable. This calculator reverses the usual math:</p>
+        <pre class="formula-box"><span class="c">// step by step</span>
+working weeks  = 52 − unpaid weeks off
+billable hours = billable hrs/week × working weeks
+gross revenue  = expenses × 12 + take-home ÷ (1 − tax rate)
+<span class="k">hourly rate</span>    = gross revenue ÷ billable hours
+<span class="k">day rate</span>       = hourly rate × 8
+tax reserve    = gross revenue − expenses − take-home</pre>
+      </div>
+      <div class="prose">
+        <h2>Why use 50–80% utilization?</h2>
+        <p>Nobody bills 40 hours out of a 40-hour week. Admin, email, proposals, invoicing and quiet weeks eat the rest — so most solo freelancers bill <strong>20–32 hours a week</strong>. The slider starts at 25 billable hours (about 62% of a 40-hour week), a realistic, sustainable middle.</p>
+        <p>Bill fewer hours — say 20 — and your minimum rate rises fast, because the same income has to come from fewer paid hours. Move the slider and watch the number change: that is the rate to quote, not the one that merely feels comfortable.</p>
+        <p><strong>What this estimate leaves out:</strong> pension or retirement contributions, VAT/GST collected on top of your rate, student loans, benefits you buy yourself and local deductions. Treat the result as a floor for planning, and confirm tax figures with your tax authority or accountant.</p>
+      </div>
+    </div>
+
+    <!-- Contextual (non-intrusive) upsell -->
+    <aside class="upsell" aria-label="FreelanceOS 2027 upgrade">
+      <div class="upsell-copy">
+        <p class="upsell-kicker">From SolvikDesk</p>
+        <p class="upsell-text"><strong>Your rate is set — now keep the rest just as sharp.</strong> Upgrade to <strong>FreelanceOS 2027</strong> — Excel/Sheets Tracker (Blank + Demo) + Quarterly Tax Engine + Accountant Pack + Overdue Scripts. Launch offer <strong data-price-launch>$24</strong> (Reg. <span class="was" data-price-regular>$39</span>, code <code data-promo>LAUNCH24</code>).</p>
+      </div>
+      <a class="btn btn-primary" data-gumroad href="https://solvikdesk.gumroad.com/l/freelance-os-2027" target="_blank" rel="noopener">See FreelanceOS 2027 <span aria-hidden="true">→</span></a>
+    </aside>
+
+    <!-- FAQ -->
+    <div class="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <span class="section-num">FAQ</span>
+        <div><h2 id="faq-title">Freelance rate questions, answered</h2></div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How do I calculate my freelance hourly rate?</summary>
+          <p class="faq-a">Add up annual business expenses and the pre-tax profit you need (target take-home ÷ (1 − tax rate)). Divide that gross revenue by your real billable hours for the year — billable hours per week × working weeks (52 minus unpaid weeks off). That gives your minimum hourly rate; multiply by 8 for a full billable day.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should I charge an hourly rate or a day rate?</summary>
+          <p class="faq-a">Day rates are simpler for longer projects and reduce clock-watching. This calculator sets the day rate to 8 billable hours of your hourly floor. Whatever you quote, both numbers are a minimum — never quote below them.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does the calculator include VAT or GST?</summary>
+          <p class="faq-a">No. VAT/GST is usually added on top of your fee and is not your income, so it is left out. Enter your income tax and self-employment tax rate in the tax field instead.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my data saved or sent anywhere?</summary>
+          <p class="faq-a">No. The inputs live only in this page while you use it. Nothing is stored, uploaded or tracked, and reloading resets the calculator to its defaults.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="SolvikDesk Free Tools — home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#18181B"/><rect x="7" y="7.5" width="4" height="17" rx="1.2" fill="#4F46E5"/><rect x="14" y="9" width="11.5" height="2.6" rx="1.3" fill="#FAFAFA"/><rect x="14" y="14.7" width="8.5" height="2.6" rx="1.3" fill="#FAFAFA" opacity=".85"/><rect x="14" y="20.4" width="6" height="2.6" rx="1.3" fill="#FAFAFA" opacity=".7"/></svg>
+          <span class="brand-name">SolvikDesk</span>
+        </a>
+        <p>Free, private, browser-only finance tools for freelancers.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Invoice Generator</a>
+        <a href="rate-calculator.html" aria-current="page">Hourly Rate Calculator</a>
+        <a href="tax-estimator.html">Quarterly Tax Estimator</a>
+        <a href="guides/index.html">Guides</a>
+      </nav>
+    </div>
+    <div class="disclaimer">
+      <p><strong>Disclaimer:</strong> SolvikDesk free tools are for general planning and estimation only — <strong>not tax, legal, or financial advice</strong>. Calculations are rough estimates for your own planning; verify rates, thresholds and filing rules with a licensed professional or your local tax authority before filing, pricing or making financial decisions.</p>
+      <p class="footer-meta"><span>© <span data-year>2026</span> SolvikDesk. All rights reserved.</span><span>100% client-side — no accounts, no cookies, no analytics, no uploads.</span></p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var SYMBOLS = { USD: '$', EUR: '€', GBP: '£', CAD: 'CA$', AUD: 'A$', JPY: '¥' };
+  var ZERO = { JPY: true };
+  var DEFAULTS = { currency: 'USD', takeHome: 60000, taxRate: 25, expenses: 300, weeksOff: 4, billable: 25 };
+
+  function $(id) { return document.getElementById(id); }
+  function num(v, fb) {
+    var n = parseFloat(String(v == null ? '' : v).replace(/,/g, '').trim());
+    return isFinite(n) ? n : (fb || 0);
+  }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+  /* Money inputs are text fields (inputmode="decimal") so thousands separators can show.
+     Typing stays smooth: commas/non-numeric characters are stripped on input;
+     the value is re-formatted with commas on blur, on slider moves and on load. */
+  function fmtInput(v) {
+    var n = isFinite(v) ? v : 0;
+    var isInt = Math.abs(n - Math.round(n)) < 1e-9;
+    try {
+      return n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: isInt ? 0 : 2 });
+    } catch (e) { return String(n); }
+  }
+  function sanitizeMoney(raw) {
+    var s = String(raw).replace(/[^\d.]/g, '');
+    var i = s.indexOf('.');
+    if (i !== -1) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, '').slice(0, 2);
+    return s;
+  }
+  function cleanMoneyField(el) {
+    var raw = el.value;
+    var clean = sanitizeMoney(raw);
+    if (clean !== raw) {
+      var caret = el.selectionStart;
+      var before = caret == null ? clean.length : sanitizeMoney(raw.slice(0, caret)).length;
+      el.value = clean;
+      try { el.setSelectionRange(before, before); } catch (e) {}
+    }
+  }
+
+  function money(amount, cur, decimals) {
+    var c = SYMBOLS[cur] ? cur : 'USD';
+    var d = ZERO[c] ? 0 : (decimals == null ? 2 : decimals);
+    var n = isFinite(amount) ? amount : 0;
+    try {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency', currency: c, currencyDisplay: 'symbol',
+        minimumFractionDigits: d, maximumFractionDigits: d
+      }).format(n);
+    } catch (e) {
+      return (SYMBOLS[c] || '$') + n.toFixed(d);
+    }
+  }
+
+  function paintRange(el) {
+    var min = num(el.min), max = num(el.max), v = num(el.value);
+    var pct = max > min ? ((clamp(v, min, max) - min) / (max - min)) * 100 : 0;
+    el.style.setProperty('--fill', pct + '%');
+  }
+
+  function readInputs() {
+    var cur = $('currency').value;
+    return {
+      currency: SYMBOLS[cur] ? cur : 'USD',
+      takeHome: Math.max(0, num($('takeHome').value, 0)),
+      taxRate: clamp(num($('taxRate').value, 0), 0, 60),
+      expenses: Math.max(0, num($('expenses').value, 0)),
+      weeksOff: clamp(Math.round(num($('weeksOff').value, 0)), 0, 20),
+      billable: clamp(num($('billable').value, 25), 1, 40)
+    };
+  }
+
+  function calc(d) {
+    var weeks = 52 - d.weeksOff;
+    var hoursYear = d.billable * weeks;
+    var expensesYear = d.expenses * 12;
+    var taxFrac = clamp(d.taxRate / 100, 0, 0.6);
+    var grossAnnual = expensesYear + d.takeHome / (1 - taxFrac);
+    var taxReserve = grossAnnual - expensesYear - d.takeHome;
+    var hourly = hoursYear > 0 ? grossAnnual / hoursYear : 0;
+    var day = hourly * 8;
+    return {
+      weeks: weeks, hoursYear: hoursYear, expensesYear: expensesYear,
+      grossAnnual: grossAnnual, taxReserve: taxReserve,
+      hourly: hourly, day: day, monthly: grossAnnual / 12
+    };
+  }
+
+  var breakdownText = '';
+  var toastTimer = null;
+
+  function showToast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-visible'); }, 2200);
+  }
+
+  function render() {
+    var d = readInputs();
+    var r = calc(d);
+    var cur = d.currency;
+    var sym = SYMBOLS[cur];
+
+    // currency symbols and slider scale labels
+    document.querySelectorAll('[data-cur-symbol]').forEach(function (el) { el.textContent = sym; });
+    $('takeHomeMin').textContent = money(0, cur, 0);
+    $('takeHomeMax').textContent = money(300000, cur, 0);
+    $('expensesMin').textContent = money(0, cur, 0);
+    $('expensesMax').textContent = money(3000, cur, 0);
+
+    // headline outputs
+    $('outHourly').textContent = money(r.hourly, cur);
+    $('outDay').textContent = money(r.day, cur);
+    $('outHourlySub').textContent = 'Round up to ' + money(Math.ceil(r.hourly), cur, 0) + '/hr · ' +
+      Math.round(r.hoursYear).toLocaleString('en-US') + ' billable hrs/yr';
+    $('outMonthly').textContent = money(r.monthly, cur);
+    $('outGross').textContent = money(r.grossAnnual, cur);
+    $('outTax').textContent = money(r.taxReserve, cur);
+
+    // stacked breakdown bar
+    var total = r.grossAnnual;
+    var pTake = total > 0 ? d.takeHome / total * 100 : 0;
+    var pTax = total > 0 ? r.taxReserve / total * 100 : 0;
+    var pExp = total > 0 ? r.expensesYear / total * 100 : 0;
+    function segPct(p) { return p > 0 ? Math.max(p, 1.2) : 0; }
+    $('segTake').style.width = segPct(pTake) + '%';
+    $('segTax').style.width = segPct(pTax) + '%';
+    $('segExp').style.width = segPct(pExp) + '%';
+    $('outBreakdownTotal').textContent = money(total, cur, 0) + ' / yr';
+    $('legTake').textContent = money(d.takeHome, cur, 0);
+    $('legTax').textContent = money(r.taxReserve, cur, 0);
+    $('legExp').textContent = money(r.expensesYear, cur, 0);
+    $('legTakePct').textContent = pTake.toFixed(1) + '%';
+    $('legTaxPct').textContent = pTax.toFixed(1) + '%';
+    $('legExpPct').textContent = pExp.toFixed(1) + '%';
+
+    // live meta text
+    $('workWeeksMeta').textContent = r.weeks + ' working weeks';
+    $('billableMeta').textContent = d.billable + ' hrs/wk · ' +
+      Math.round(r.hoursYear).toLocaleString('en-US') + ' billable hrs/year';
+
+    // scenario table
+    var levels = [15, 20, 25, 30, 35];
+    var rows = '';
+    levels.forEach(function (h) {
+      var hrs = h * r.weeks;
+      var rate = hrs > 0 ? r.grossAnnual / hrs : 0;
+      var isCurrent = h === d.billable;
+      rows += '<tr' + (isCurrent ? ' class="is-current"' : '') + '>' +
+        '<td>' + h + ' hrs' + (isCurrent ? '<span class="tag-current">You</span>' : '') + '</td>' +
+        '<td>' + Math.round(h / 40 * 100) + '%</td>' +
+        '<td>' + hrs.toLocaleString('en-US') + ' hrs</td>' +
+        '<td><span class="mono">' + money(rate, cur) + '</span></td>' +
+        '<td><span class="mono">' + money(rate * 8, cur) + '</span></td>' +
+        '</tr>';
+    });
+    $('scenarioBody').innerHTML = rows;
+
+    // copy text
+    breakdownText = [
+      'Freelance rate breakdown — SolvikDesk',
+      'Target take-home: ' + money(d.takeHome, cur, 0) + ' / year',
+      'Business expenses: ' + money(r.expensesYear, cur, 0) + ' / year',
+      'Tax reserve (' + d.taxRate + '%): ' + money(r.taxReserve, cur, 0) + ' / year',
+      'Gross annual revenue needed: ' + money(r.grossAnnual, cur, 0),
+      'Monthly revenue needed: ' + money(r.monthly, cur, 0),
+      'Working weeks: ' + r.weeks + ' · Billable hours: ' + Math.round(r.hoursYear).toLocaleString('en-US') + ' / year',
+      'Minimum hourly rate: ' + money(r.hourly, cur),
+      'Day rate (8 billable hrs): ' + money(r.day, cur),
+      'Estimate for planning only — not tax or financial advice.'
+    ].join('\n');
+  }
+
+  /* ---------- input wiring ---------- */
+  function bindPair(rangeId, numId, opts) {
+    opts = opts || {};
+    var range = $(rangeId), numEl = $(numId);
+
+    range.addEventListener('input', function () {
+      var rv = num(range.value);
+      numEl.value = opts.money ? fmtInput(rv) : range.value;
+      paintRange(range);
+      render();
+    });
+
+    numEl.addEventListener('input', function () {
+      if (opts.money) cleanMoneyField(numEl);
+      var v = num(numEl.value, 0);
+      range.value = clamp(v, num(range.min), num(range.max));
+      paintRange(range);
+      render();
+    });
+
+    numEl.addEventListener('blur', function () {
+      if (numEl.value.trim() === '') {
+        numEl.value = opts.money ? fmtInput(num(range.value)) : range.value;
+        render();
+        return;
+      }
+      var v = num(numEl.value, 0);
+      if (opts.min != null) v = Math.max(opts.min, v);
+      if (opts.max != null) v = Math.min(opts.max, v);
+      if (opts.int) v = Math.round(v);
+      if (opts.money) v = Math.round(v * 100) / 100;
+      numEl.value = opts.money ? fmtInput(v) : String(v);
+      range.value = clamp(v, num(range.min), num(range.max));
+      paintRange(range);
+      render();
+    });
+  }
+
+  bindPair('takeHomeRange', 'takeHome', { min: 0, max: 2000000, money: true });
+  bindPair('taxRange', 'taxRate', { min: 0, max: 60 });
+  bindPair('expensesRange', 'expenses', { min: 0, max: 100000, money: true });
+  bindPair('weeksRange', 'weeksOff', { min: 0, max: 20, int: true });
+  bindPair('billableRange', 'billable', { min: 0, max: 40, int: true });
+
+  $('currency').addEventListener('change', render);
+
+  $('resetBtn').addEventListener('click', function () {
+    $('currency').value = DEFAULTS.currency;
+    $('takeHome').value = fmtInput(DEFAULTS.takeHome);
+    $('takeHomeRange').value = DEFAULTS.takeHome;
+    $('taxRate').value = DEFAULTS.taxRate;
+    $('taxRange').value = DEFAULTS.taxRate;
+    $('expenses').value = fmtInput(DEFAULTS.expenses);
+    $('expensesRange').value = DEFAULTS.expenses;
+    $('weeksOff').value = DEFAULTS.weeksOff;
+    $('weeksRange').value = DEFAULTS.weeksOff;
+    $('billable').value = DEFAULTS.billable;
+    $('billableRange').value = DEFAULTS.billable;
+    ['takeHomeRange', 'taxRange', 'expensesRange', 'weeksRange', 'billableRange'].forEach(function (id) { paintRange($(id)); });
+    render();
+    showToast('Reset to defaults.');
+  });
+
+  /* ---------- copy breakdown ---------- */
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    done(ok);
+  }
+
+  $('copyBtn').addEventListener('click', function () {
+    var status = $('copyStatus');
+    function done(ok) {
+      if (ok) {
+        status.textContent = 'Copied ✓';
+        showToast('Rate breakdown copied to clipboard.');
+      } else {
+        status.textContent = 'Copy blocked — select the numbers above manually.';
+      }
+      setTimeout(function () { status.textContent = ''; }, 2600);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(breakdownText).then(function () { done(true); }, function () { fallbackCopy(breakdownText, done); });
+    } else {
+      fallbackCopy(breakdownText, done);
+    }
+  });
+
+  /* ---------- boot ---------- */
+  ['takeHome', 'expenses'].forEach(function (id) { $(id).value = fmtInput(num($(id).value, 0)); });
+  ['takeHomeRange', 'taxRange', 'expensesRange', 'weeksRange', 'billableRange'].forEach(function (id) { paintRange($(id)); });
+  render();
+})();
+</script>
+</body>
+</html>

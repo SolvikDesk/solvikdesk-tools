@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SolvikDesk">
+  <rect width="64" height="64" rx="14" fill="#18181B"/>
+  <rect x="14" y="15" width="8" height="34" rx="2.4" fill="#4F46E5"/>
+  <rect x="28" y="18" width="23" height="5.2" rx="2.6" fill="#FAFAFA"/>
+  <rect x="28" y="29.4" width="17" height="5.2" rx="2.6" fill="#FAFAFA" opacity=".86"/>
+  <rect x="28" y="40.8" width="12" height="5.2" rx="2.6" fill="#FAFAFA" opacity=".7"/>
+</svg>

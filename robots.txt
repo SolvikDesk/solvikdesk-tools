@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://solvikdesk.github.io/solvikdesk-tools/sitemap.xml

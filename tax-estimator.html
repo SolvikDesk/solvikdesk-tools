@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Quarterly Tax Calculator — Free Estimator | SolvikDesk</title>
+<meta name="description" content="Estimate how much freelance income to set aside for quarterly taxes. Free client-side calculator with editable US, UK, Canada and Australia presets — no sign-up.">
+<meta name="theme-color" content="#18181B">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://solvikdesk.github.io/solvikdesk-tools/tax-estimator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolvikDesk Free Tools">
+<meta property="og:title" content="Freelance Quarterly Tax Calculator — Free Estimator | SolvikDesk">
+<meta property="og:description" content="See how much of this quarter's income to set aside for taxes — and what is safe to spend. Free, private, browser-only. Editable country presets.">
+<meta property="og:url" content="https://solvikdesk.github.io/solvikdesk-tools/tax-estimator.html">
+<meta property="og:image" content="https://solvikdesk.github.io/solvikdesk-tools/assets/preview_tax_est.png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="SolvikDesk freelance quarterly tax reserve estimator with a reserve progress bar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Freelance Quarterly Tax Calculator — Free Estimator | SolvikDesk">
+<meta name="twitter:description" content="See how much of this quarter's income to set aside for taxes — and what is safe to spend. Free, private, browser-only. Editable country presets.">
+<meta name="twitter:image" content="https://solvikdesk.github.io/solvikdesk-tools/assets/preview_tax_est.png">
+
+<link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SolvikDesk Free Quarterly Tax Reserve Estimator",
+  "url": "https://solvikdesk.github.io/solvikdesk-tools/tax-estimator.html",
+  "description": "Free freelance quarterly tax calculator. Enter quarterly income, deductible business expenses and a tax reserve rate to estimate your tax reserve target, how much is still needed and how much is safe to spend.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "Tax estimator",
+  "operatingSystem": "Any modern web browser (desktop and mobile)",
+  "browserRequirements": "Requires JavaScript. Runs entirely in your browser.",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Taxable net profit: income minus deductible expenses",
+    "Suggested tax reserve target and still-needed amount",
+    "Safe-to-spend amount for the quarter",
+    "Reserve progress bar",
+    "Editable country presets: US, UK, Canada, Australia and Custom",
+    "Six display currencies: USD, EUR, GBP, CAD, AUD, JPY"
+  ],
+  "publisher": { "@type": "Organization", "name": "SolvikDesk", "url": "https://solvikdesk.github.io/solvikdesk-tools/" },
+  "isPartOf": { "@type": "WebSite", "name": "SolvikDesk Free Tools", "url": "https://solvikdesk.github.io/solvikdesk-tools/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much should a freelancer set aside for quarterly taxes?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A common starting point is 25–30% of net profit in the US, 20–25% in the UK and roughly 22–28% in Canada and Australia. The right number depends on your total income, deductions, other income and local rules. Use the presets as a starting point and adjust the slider to your situation." }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as deductible business expenses?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Costs that are ordinary and necessary to run your business: software, equipment, a home-office share, professional services, insurance, marketing, education, bank fees and business travel. Rules and limits differ by country, so keep receipts and check with your tax authority." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this quarterly tax calculator accurate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is a deliberately simple planning estimate: income minus expenses, multiplied by the reserve rate you choose. It does not calculate tax brackets, credits, self-employment tax separately, state or provincial tax, or VAT/GST. Use it to set money aside, then confirm actual payments with your tax authority or accountant." }
+    },
+    {
+      "@type": "Question",
+      "name": "When are quarterly taxes due?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Deadlines depend on where you live and your tax year. Typical US estimated-tax deadlines fall in April, June, September and January; the UK uses payments on account; Canada and Australia have their own schedules. Check your tax authority's current dates before paying." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs in this page in your browser — nothing is stored, uploaded or tracked, and reloading resets the calculator." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#estimator">Skip to the tax estimator</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="SolvikDesk Free Tools — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#18181B"/><rect x="7" y="7.5" width="4" height="17" rx="1.2" fill="#4F46E5"/><rect x="14" y="9" width="11.5" height="2.6" rx="1.3" fill="#FAFAFA"/><rect x="14" y="14.7" width="8.5" height="2.6" rx="1.3" fill="#FAFAFA" opacity=".85"/><rect x="14" y="20.4" width="6" height="2.6" rx="1.3" fill="#FAFAFA" opacity=".7"/></svg>
+      <span class="brand-name">SolvikDesk</span>
+      <span class="brand-tag">Free Tools</span>
+    </a>
+    <nav class="tabs" aria-label="Free tools">
+      <a class="tab" href="index.html">Invoice Generator</a>
+      <a class="tab" href="rate-calculator.html">Rate Calculator</a>
+      <a class="tab is-active" href="tax-estimator.html" aria-current="page">Tax Estimator</a>
+    </nav>
+    <a class="header-cta" data-gumroad href="https://solvikdesk.gumroad.com/l/freelance-os-2027" target="_blank" rel="noopener">FreelanceOS 2027 <span class="arrow" aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container">
+      <p class="kicker">Free tool · Quarterly tax reserve estimator</p>
+      <h1>Know what to set aside — <em>before</em> tax season.</h1>
+      <p class="lede">A calm, five-second answer to “how much of this quarter’s income should I keep for taxes?” Enter your income, business expenses and reserve rate to see your target, what’s still missing and what’s safe to spend. <strong>Rough planning numbers only — not tax advice.</strong></p>
+      <ul class="hero-points">
+        <li>No sign-up</li>
+        <li>Country presets</li>
+        <li>Reserve progress bar</li>
+        <li>6 currencies</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tool-section container" id="estimator" aria-label="Quarterly tax reserve estimator">
+    <div class="calc-grid">
+      <!-- Inputs -->
+      <div class="calc-card">
+        <div class="calc-card-head">
+          <h2 class="calc-card-title">This quarter</h2>
+          <select id="currency" class="calc-select" aria-label="Currency">
+            <option value="USD">USD $</option>
+            <option value="EUR">EUR €</option>
+            <option value="GBP">GBP £</option>
+            <option value="CAD">CAD CA$</option>
+            <option value="AUD">AUD A$</option>
+            <option value="JPY">JPY ¥</option>
+          </select>
+        </div>
+
+        <div class="preset-block">
+          <div class="preset-pills" role="group" aria-label="Tax reserve presets">
+            <button type="button" class="pill" data-preset="us" aria-pressed="true"><span class="pill-name">US Self-Employed</span><span class="pill-rate">~25–30%</span></button>
+            <button type="button" class="pill" data-preset="uk" aria-pressed="false"><span class="pill-name">UK Sole Trader</span><span class="pill-rate">~20–25%</span></button>
+            <button type="button" class="pill" data-preset="ca" aria-pressed="false"><span class="pill-name">Canada</span><span class="pill-rate">~22–28%</span></button>
+            <button type="button" class="pill" data-preset="au" aria-pressed="false"><span class="pill-name">Australia</span><span class="pill-rate">~22–27%</span></button>
+            <button type="button" class="pill pill--custom" data-preset="custom" aria-pressed="false"><span class="pill-name">Custom</span><span class="pill-rate">Your own %</span></button>
+          </div>
+          <p class="preset-note">Editable rough planning presets — verify with your tax authority.</p>
+        </div>
+
+        <div class="field">
+          <label for="gross">Quarterly gross income</label>
+          <div class="input-affix"><span class="affix" data-cur-symbol>$</span><input id="gross" type="text" inputmode="decimal" autocomplete="off" value="18,000"></div>
+        </div>
+
+        <div class="field">
+          <label for="expenses">Deductible business expenses <span class="opt">(this quarter)</span></label>
+          <div class="input-affix"><span class="affix" data-cur-symbol>$</span><input id="expenses" type="text" inputmode="decimal" autocomplete="off" value="2,500"></div>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-head">
+            <label for="taxRate">Tax reserve rate<span class="label-hint" id="presetHint">US Self-Employed preset — edit the rate freely</span></label>
+            <div class="slider-num"><input id="taxRate" type="number" min="0" max="50" step="0.5" inputmode="decimal" value="27.5" aria-label="Tax reserve rate percent"><span class="unit">%</span></div>
+          </div>
+          <input id="taxRange" class="range" type="range" min="0" max="50" step="0.5" value="27.5" aria-label="Tax reserve rate slider">
+          <div class="slider-meta"><span>0%</span><span>50%</span></div>
+        </div>
+
+        <div class="field">
+          <label for="setAside">Already set aside for this quarter <span class="opt">(in your tax savings)</span></label>
+          <div class="input-affix"><span class="affix" data-cur-symbol>$</span><input id="setAside" type="text" inputmode="decimal" autocomplete="off" value="3,000"></div>
+        </div>
+
+        <button type="button" id="resetBtn" class="btn btn-ghost btn-sm">Reset to defaults</button>
+      </div>
+
+      <!-- Results -->
+      <div class="result-panel" aria-label="Quarterly tax reserve results">
+        <div class="result-top">
+          <span class="result-kicker">Quarterly reserve</span>
+          <span class="result-chip" id="presetChip">US Self-Employed · 27.5%</span>
+        </div>
+        <div class="result-hero">
+          <div>
+            <p class="result-label">Suggested reserve target</p>
+            <p class="result-big" id="outTarget">—</p>
+            <p class="result-sub" id="outTargetSub">—</p>
+          </div>
+          <div>
+            <p class="result-label">Still needed to set aside</p>
+            <p class="result-big result-big--sm" id="outNeeded">—</p>
+            <p class="result-sub" id="outNeededSub">—</p>
+          </div>
+        </div>
+
+        <div class="result-metrics">
+          <div class="metric">
+            <p class="metric-label">Taxable net profit</p>
+            <p class="metric-value" id="outProfit">—</p>
+          </div>
+          <div class="metric">
+            <p class="metric-label">Safe-to-spend amount</p>
+            <p class="metric-value" id="outSafe">—</p>
+            <p class="metric-sub" id="outSafeSub">After full tax reserve</p>
+          </div>
+          <div class="metric">
+            <p class="metric-label">Reserve as % of gross</p>
+            <p class="metric-value" id="outEffective">—</p>
+          </div>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-head">
+            <span class="progress-title">Reserve progress</span>
+            <span class="progress-pct" id="progressPct">—</span>
+          </div>
+          <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Tax reserve funding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-foot">
+            <span id="progressSet">—</span>
+            <span id="progressTarget">—</span>
+          </div>
+        </div>
+
+        <p class="result-note"><strong>Definitions:</strong> taxable net profit = gross income − deductible business expenses. Safe-to-spend = net profit − the full tax reserve target, so money already sitting in your tax savings is never counted as spendable. Estimates only — not tax advice.</p>
+      </div>
+    </div>
+
+    <!-- Explanations -->
+    <div class="calc-notes">
+      <div class="prose">
+        <h2>How the quarterly estimate works</h2>
+        <p>Quarterly taxes are paid on <strong>profit</strong>, not on everything you invoice. The estimator starts from your gross income for the quarter, subtracts the business expenses you can deduct, and applies the reserve rate you choose to the result.</p>
+        <pre class="formula-box"><span class="c">// step by step</span>
+taxable profit   = gross income − deductible expenses
+reserve target   = max(0, taxable profit) × reserve rate
+still needed     = max(0, reserve target − already set aside)
+safe to spend    = max(0, taxable profit − reserve target)
+reserve progress = already set aside ÷ reserve target</pre>
+        <p>“Already set aside” is money you have already moved into a separate tax savings account. The progress bar shows how close that is to the target for this quarter. Safe-to-spend is what is left of taxable profit once the <strong>entire</strong> reserve target is covered — it never rises when you move money into your tax savings, because that money is still reserved for tax.</p>
+      </div>
+      <div class="prose">
+        <h2>Why keep a separate tax reserve?</h2>
+        <p>When you are self-employed, nobody withholds tax for you. Setting aside a slice of every payment — the moment it arrives — turns a frightening annual bill into a quiet, already-funded one. Many freelancers use a second savings account and transfer the reserve right after each invoice is paid.</p>
+        <p><strong>Choose your preset, then adjust it.</strong> The country pills are rough starting ranges for planning, not official rates: they do not include your personal allowance, tax brackets, credits, state or provincial tax, or VAT/GST. If your income changed during the year, recalculate each quarter and move the slider to match what you expect to owe.</p>
+        <p>This estimator is for planning only. For actual payment amounts and deadlines, confirm with your tax authority or a qualified accountant.</p>
+      </div>
+    </div>
+
+    <!-- Contextual (non-intrusive) upsell -->
+    <aside class="upsell" aria-label="FreelanceOS 2027 upgrade">
+      <div class="upsell-copy">
+        <p class="upsell-kicker">From SolvikDesk</p>
+        <p class="upsell-text"><strong>Quarterly reserve sorted? Track all four quarters automatically.</strong> Upgrade to <strong>FreelanceOS 2027</strong> — Excel/Sheets Tracker (Blank + Demo) + Quarterly Tax Engine + Accountant Pack + Overdue Scripts. Launch offer <strong data-price-launch>$24</strong> (Reg. <span class="was" data-price-regular>$39</span>, code <code data-promo>LAUNCH24</code>).</p>
+      </div>
+      <a class="btn btn-primary" data-gumroad href="https://solvikdesk.gumroad.com/l/freelance-os-2027" target="_blank" rel="noopener">See FreelanceOS 2027 <span aria-hidden="true">→</span></a>
+    </aside>
+
+    <!-- FAQ -->
+    <div class="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <span class="section-num">FAQ</span>
+        <div><h2 id="faq-title">Quarterly tax questions, answered</h2></div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How much should a freelancer set aside for quarterly taxes?</summary>
+          <p class="faq-a">A common starting point is <strong>25–30% of net profit</strong> in the US, <strong>20–25%</strong> in the UK and roughly <strong>22–28%</strong> in Canada and Australia. The right number depends on your total income, deductions, other income and local rules. Use the presets as a starting point and adjust the slider to your situation.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What counts as deductible business expenses?</summary>
+          <p class="faq-a">Costs that are ordinary and necessary to run your business: software, equipment, a home-office share, professional services, insurance, marketing, education, bank fees and business travel. Rules and limits differ by country, so keep receipts and check with your tax authority.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is this quarterly tax calculator accurate?</summary>
+          <p class="faq-a">It is a deliberately simple planning estimate: income minus expenses, multiplied by the reserve rate you choose. It does not calculate tax brackets, credits, self-employment tax separately, state or provincial tax, or VAT/GST. Use it to set money aside, then confirm actual payments with your tax authority or accountant.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When are quarterly taxes due?</summary>
+          <p class="faq-a">Deadlines depend on where you live and your tax year. Typical US estimated-tax deadlines fall in April, June, September and January; the UK uses payments on account; Canada and Australia have their own schedules. Check your tax authority’s current dates before paying.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my data sent anywhere?</summary>
+          <p class="faq-a">No. Everything runs in this page in your browser — nothing is stored, uploaded or tracked, and reloading resets the calculator.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="SolvikDesk Free Tools — home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#18181B"/><rect x="7" y="7.5" width="4" height="17" rx="1.2" fill="#4F46E5"/><rect x="14" y="9" width="11.5" height="2.6" rx="1.3" fill="#FAFAFA"/><rect x="14" y="14.7" width="8.5" height="2.6" rx="1.3" fill="#FAFAFA" opacity=".85"/><rect x="14" y="20.4" width="6" height="2.6" rx="1.3" fill="#FAFAFA" opacity=".7"/></svg>
+          <span class="brand-name">SolvikDesk</span>
+        </a>
+        <p>Free, private, browser-only finance tools for freelancers.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Invoice Generator</a>
+        <a href="rate-calculator.html">Hourly Rate Calculator</a>
+        <a href="tax-estimator.html" aria-current="page">Quarterly Tax Estimator</a>
+        <a href="guides/index.html">Guides</a>
+      </nav>
+    </div>
+    <div class="disclaimer">
+      <p><strong>Disclaimer:</strong> SolvikDesk free tools are for general planning and estimation only — <strong>not tax, legal, or financial advice</strong>. Tax presets and calculations are rough estimates; verify rates, thresholds and filing rules with a licensed professional or your local tax authority before filing or paying.</p>
+      <p class="footer-meta"><span>© <span data-year>2026</span> SolvikDesk. All rights reserved.</span><span>100% client-side — no accounts, no cookies, no analytics, no uploads.</span></p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var SYMBOLS = { USD: '$', EUR: '€', GBP: '£', CAD: 'CA$', AUD: 'A$', JPY: '¥' };
+  var ZERO = { JPY: true };
+  var PRESETS = {
+    us: { name: 'US Self-Employed', rate: 27.5, currency: 'USD', hint: 'US Self-Employed preset (~25–30%) — edit the rate freely' },
+    uk: { name: 'UK Sole Trader', rate: 22.5, currency: 'GBP', hint: 'UK Sole Trader preset (~20–25%) — edit the rate freely' },
+    ca: { name: 'Canada', rate: 25, currency: 'CAD', hint: 'Canada preset (~22–28%) — edit the rate freely' },
+    au: { name: 'Australia', rate: 24.5, currency: 'AUD', hint: 'Australia preset (~22–27%) — edit the rate freely' },
+    custom: { name: 'Custom', rate: null, currency: null, hint: 'Custom rate — slide or type your own %' }
+  };
+  var DEFAULTS = { preset: 'us', currency: 'USD', gross: 18000, expenses: 2500, taxRate: 27.5, setAside: 3000 };
+
+  var activePreset = DEFAULTS.preset;
+
+  function $(id) { return document.getElementById(id); }
+  function num(v, fb) {
+    var n = parseFloat(String(v == null ? '' : v).replace(/,/g, '').trim());
+    return isFinite(n) ? n : (fb || 0);
+  }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+  /* Money inputs are text fields (inputmode="decimal") so thousands separators can show.
+     Typing stays smooth: commas/non-numeric characters are stripped on input;
+     the value is re-formatted with commas on blur and on load. */
+  function fmtInput(v) {
+    var n = isFinite(v) ? v : 0;
+    var isInt = Math.abs(n - Math.round(n)) < 1e-9;
+    try {
+      return n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: isInt ? 0 : 2 });
+    } catch (e) { return String(n); }
+  }
+  function sanitizeMoney(raw) {
+    var s = String(raw).replace(/[^\d.]/g, '');
+    var i = s.indexOf('.');
+    if (i !== -1) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, '').slice(0, 2);
+    return s;
+  }
+  function cleanMoneyField(el) {
+    var raw = el.value;
+    var clean = sanitizeMoney(raw);
+    if (clean !== raw) {
+      var caret = el.selectionStart;
+      var before = caret == null ? clean.length : sanitizeMoney(raw.slice(0, caret)).length;
+      el.value = clean;
+      try { el.setSelectionRange(before, before); } catch (e) {}
+    }
+  }
+  function bindMoney(id) {
+    var el = $(id);
+    el.addEventListener('input', function () {
+      cleanMoneyField(el);
+      render();
+    });
+    el.addEventListener('blur', function () {
+      if (el.value.trim() === '') { el.value = fmtInput(0); render(); return; }
+      el.value = fmtInput(Math.round(Math.max(0, num(el.value, 0)) * 100) / 100);
+      render();
+    });
+  }
+
+  function money(amount, cur, decimals) {
+    var c = SYMBOLS[cur] ? cur : 'USD';
+    var d = ZERO[c] ? 0 : (decimals == null ? 2 : decimals);
+    var n = isFinite(amount) ? amount : 0;
+    try {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency', currency: c, currencyDisplay: 'symbol',
+        minimumFractionDigits: d, maximumFractionDigits: d
+      }).format(n);
+    } catch (e) {
+      return (SYMBOLS[c] || '$') + n.toFixed(d);
+    }
+  }
+  function rateText(r) { return String(parseFloat(num(r).toFixed(2))); }
+  function moneySmart(amount, cur) {
+    var isWhole = Math.abs(amount - Math.round(amount)) < 0.005;
+    return money(amount, cur, isWhole ? 0 : 2);
+  }
+
+  function paintRange(el) {
+    var min = num(el.min), max = num(el.max), v = num(el.value);
+    var pct = max > min ? ((clamp(v, min, max) - min) / (max - min)) * 100 : 0;
+    el.style.setProperty('--fill', pct + '%');
+  }
+
+  function setPresetUI() {
+    document.querySelectorAll('.pill[data-preset]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-preset') === activePreset ? 'true' : 'false');
+    });
+  }
+
+  function markCustom() {
+    if (activePreset !== 'custom') {
+      activePreset = 'custom';
+      setPresetUI();
+    }
+  }
+
+  function selectPreset(key) {
+    var p = PRESETS[key];
+    if (!p) return;
+    activePreset = key;
+    setPresetUI();
+    if (p.rate != null) {
+      $('taxRate').value = rateText(p.rate);
+      $('taxRange').value = p.rate;
+    }
+    if (p.currency) $('currency').value = p.currency;
+    paintRange($('taxRange'));
+    render();
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-visible'); }, 2200);
+  }
+
+  function render() {
+    var cur = SYMBOLS[$('currency').value] ? $('currency').value : 'USD';
+    var sym = SYMBOLS[cur];
+    var gross = Math.max(0, num($('gross').value, 0));
+    var expenses = Math.max(0, num($('expenses').value, 0));
+    var rate = clamp(num($('taxRate').value, 0), 0, 50);
+    var setAside = Math.max(0, num($('setAside').value, 0));
+
+    var profit = gross - expenses;
+    var taxable = Math.max(0, profit);
+    var target = taxable * rate / 100;
+    var needed = Math.max(0, target - setAside);
+    var surplus = Math.max(0, setAside - target);
+    // Safe-to-spend excludes the FULL reserve target: money already set aside for tax is never spendable.
+    var safeToSpend = Math.max(0, taxable - target);
+    var effective = gross > 0 ? (target / gross * 100) : 0;
+
+    // currency symbols
+    document.querySelectorAll('[data-cur-symbol]').forEach(function (el) { el.textContent = sym; });
+
+    // preset labels
+    var pname = PRESETS[activePreset] ? PRESETS[activePreset].name : 'Custom';
+    $('presetChip').textContent = pname + ' · ' + rateText(rate) + '%';
+    $('presetHint').textContent = PRESETS[activePreset] ? PRESETS[activePreset].hint : PRESETS.custom.hint;
+
+    // headline outputs
+    $('outTarget').textContent = money(target, cur);
+    $('outNeeded').textContent = money(needed, cur);
+    $('outProfit').textContent = money(profit, cur);
+    $('outSafe').textContent = money(safeToSpend, cur);
+    $('outEffective').textContent = gross > 0 ? effective.toFixed(1) + '%' : '—';
+
+    if (taxable <= 0) {
+      $('outTargetSub').textContent = 'No taxable profit this quarter';
+    } else {
+      $('outTargetSub').textContent = rateText(rate) + '% of ' + money(taxable, cur, 0) + ' taxable profit';
+    }
+
+    if (needed > 0) {
+      $('outNeededSub').textContent = 'Move this to your tax savings this quarter';
+    } else if (surplus > 0) {
+      $('outNeededSub').textContent = money(surplus, cur) + ' over target — nothing more needed';
+    } else {
+      $('outNeededSub').textContent = target > 0 ? 'Reserve is fully covered ✓' : 'Nothing to reserve';
+    }
+
+    // progress bar
+    var rawPct = target > 0 ? (setAside / target * 100) : 0;
+    var fillPct = target > 0 ? clamp(rawPct, 0, 100) : 0;
+    $('progressFill').style.width = fillPct + '%';
+    $('progressTrack').setAttribute('aria-valuenow', String(Math.round(fillPct)));
+    if (target <= 0) {
+      $('progressPct').textContent = 'No reserve needed';
+    } else if (rawPct >= 100) {
+      $('progressPct').textContent = 'Fully funded · ' + Math.round(rawPct) + '%';
+    } else {
+      $('progressPct').textContent = Math.round(rawPct) + '% funded';
+    }
+    $('progressSet').textContent = moneySmart(setAside, cur) + ' set aside';
+    if (target > 0) {
+      $('progressTarget').textContent = 'of ' + moneySmart(target, cur) + ' target' + (surplus > 0 ? ' · ' + moneySmart(surplus, cur) + ' over' : '');
+    } else {
+      $('progressTarget').textContent = 'of ' + moneySmart(0, cur) + ' target';
+    }
+  }
+
+  /* ---------- wiring ---------- */
+  document.querySelectorAll('.pill[data-preset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      selectPreset(btn.getAttribute('data-preset'));
+    });
+  });
+
+  bindMoney('gross');
+  bindMoney('expenses');
+  bindMoney('setAside');
+  $('currency').addEventListener('change', render);
+
+  $('taxRange').addEventListener('input', function () {
+    $('taxRate').value = rateText($('taxRange').value);
+    paintRange($('taxRange'));
+    markCustom();
+    render();
+  });
+  $('taxRate').addEventListener('input', function () {
+    var v = num($('taxRate').value, 0);
+    $('taxRange').value = clamp(v, num($('taxRange').min), num($('taxRange').max));
+    paintRange($('taxRange'));
+    markCustom();
+    render();
+  });
+  $('taxRate').addEventListener('blur', function () {
+    if ($('taxRate').value === '') { $('taxRate').value = rateText($('taxRange').value); render(); return; }
+    var v = clamp(num($('taxRate').value, 0), 0, 50);
+    $('taxRate').value = rateText(v);
+    $('taxRange').value = v;
+    paintRange($('taxRange'));
+    render();
+  });
+
+  $('resetBtn').addEventListener('click', function () {
+    activePreset = DEFAULTS.preset;
+    $('currency').value = DEFAULTS.currency;
+    $('gross').value = fmtInput(DEFAULTS.gross);
+    $('expenses').value = fmtInput(DEFAULTS.expenses);
+    $('taxRate').value = rateText(DEFAULTS.taxRate);
+    $('taxRange').value = DEFAULTS.taxRate;
+    $('setAside').value = fmtInput(DEFAULTS.setAside);
+    setPresetUI();
+    paintRange($('taxRange'));
+    render();
+    showToast('Reset to defaults.');
+  });
+
+  /* ---------- boot ---------- */
+  ['gross', 'expenses', 'setAside'].forEach(function (id) { $(id).value = fmtInput(num($(id).value, 0)); });
+  setPresetUI();
+  paintRange($('taxRange'));
+  render();
+})();
+</script>
+</body>
+</html>

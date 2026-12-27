@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Invoice Generator — No Sign-Up, No Watermark | SolvikDesk</title>
+<meta name="description" content="Free invoice generator with live preview, tax and 6 currencies. No sign-up, no watermark, no uploads — your data never leaves your browser.">
+<meta name="theme-color" content="#18181B">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://solvikdesk.github.io/solvikdesk-tools/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolvikDesk Free Tools">
+<meta property="og:title" content="Free Invoice Generator — No Sign-Up, No Watermark | SolvikDesk">
+<meta property="og:description" content="Create a clean, print-ready invoice in seconds. Free, private and browser-only — no account, no uploads, no watermark.">
+<meta property="og:url" content="https://solvikdesk.github.io/solvikdesk-tools/">
+<meta property="og:image" content="https://solvikdesk.github.io/solvikdesk-tools/assets/preview_hub.png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="SolvikDesk free invoice generator with a live invoice preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Invoice Generator — No Sign-Up, No Watermark | SolvikDesk">
+<meta name="twitter:description" content="Create a clean, print-ready invoice in seconds. Free, private and browser-only — no account, no uploads, no watermark.">
+<meta name="twitter:image" content="https://solvikdesk.github.io/solvikdesk-tools/assets/preview_hub.png">
+
+<link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SolvikDesk Free Invoice Generator",
+  "url": "https://solvikdesk.github.io/solvikdesk-tools/",
+  "description": "Free browser-based invoice generator with live print-ready preview, tax/VAT, logo upload and six currencies. No sign-up, no watermark, no uploads.",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Invoice generator",
+  "operatingSystem": "Any modern web browser (desktop and mobile)",
+  "browserRequirements": "Requires JavaScript. Runs entirely in your browser.",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Live print-ready invoice preview",
+    "Tax / VAT line with custom label and rate",
+    "Six currencies: USD, EUR, GBP, CAD, AUD, JPY",
+    "Optional logo upload (stays on device)",
+    "Unlimited line items with quantity x rate",
+    "Print or Save as PDF — only the invoice is printed",
+    "Local-only draft autosave, no account required"
+  ],
+  "publisher": { "@type": "Organization", "name": "SolvikDesk", "url": "https://solvikdesk.github.io/solvikdesk-tools/" },
+  "isPartOf": { "@type": "WebSite", "name": "SolvikDesk Free Tools", "url": "https://solvikdesk.github.io/solvikdesk-tools/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this invoice generator really free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Lite generator is free to use for your own business invoices — no account, no watermark, no trial and no card. The optional FreelanceOS 2027 tracker kit is a separate one-time purchase and is never required to use this page." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is my invoice data stored?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only in this browser. Fields autosave to your device's local storage so your draft survives a refresh; nothing is uploaded and there are no cookies, analytics or third-party scripts. Clearing this site's data in your browser removes the draft." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I save the invoice as a PDF?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Click Print / Save as PDF and choose Save as PDF (or Microsoft Print to PDF on Windows) as the destination. The print stylesheet hides everything except the invoice sheet, so you get a clean single-page PDF with no website header or buttons." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for VAT, GST or sales tax?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Type any label (Tax, VAT, GST, Sales tax) and the rate that applies. Tax is calculated on the subtotal and shown as its own line. Rules vary by country, so confirm what applies to your business with your tax authority or accountant." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does anything leave my browser?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The page has zero external APIs and zero tracking, and the fonts are bundled locally. The only network request is the page itself, plus the Gumroad link if you choose to click it." }
+    },
+    {
+      "@type": "Question",
+      "name": "What currencies are supported?",
+      "acceptedAnswer": { "@type": "Answer", "text": "USD, EUR, GBP, CAD, AUD and JPY. Amounts are formatted in each currency's standard style, including zero-decimal Japanese yen." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#invoice-generator">Skip to the invoice generator</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="SolvikDesk Free Tools — home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#18181B"/><rect x="7" y="7.5" width="4" height="17" rx="1.2" fill="#4F46E5"/><rect x="14" y="9" width="11.5" height="2.6" rx="1.3" fill="#FAFAFA"/><rect x="14" y="14.7" width="8.5" height="2.6" rx="1.3" fill="#FAFAFA" opacity=".85"/><rect x="14" y="20.4" width="6" height="2.6" rx="1.3" fill="#FAFAFA" opacity=".7"/></svg>
+      <span class="brand-name">SolvikDesk</span>
+      <span class="brand-tag">Free Tools</span>
+    </a>
+    <nav class="tabs" aria-label="Free tools">
+      <a class="tab is-active" href="index.html" aria-current="page">Invoice Generator</a>
+      <a class="tab" href="rate-calculator.html">Rate Calculator</a>
+      <a class="tab" href="tax-estimator.html">Tax Estimator</a>
+    </nav>
+    <a class="header-cta" data-gumroad href="https://solvikdesk.gumroad.com/l/freelance-os-2027" target="_blank" rel="noopener">FreelanceOS 2027 <span class="arrow" aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <p class="kicker">SolvikDesk Free Tools · 100% browser-based · $0</p>
+      <h1>The free invoice generator that also does your <em>rate math.</em></h1>
+      <p class="lede">Create a clean, print-ready invoice in seconds — then use the free <a href="rate-calculator.html">hourly rate calculator</a> and <a href="tax-estimator.html">quarterly tax estimator</a> to make sure every number adds up. <strong>No sign-up, no uploads, no tracking:</strong> everything runs right here in your browser.</p>
+      <ul class="hero-points">
+        <li>No account</li>
+        <li>No watermark</li>
+        <li>Print-ready PDF</li>
+        <li>Works offline once loaded</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Hub: the three free tools -->
+  <section class="container" aria-label="All free tools">
+    <div class="tool-grid">
+      <a class="tool-card tool-card--primary" href="#invoice-generator" aria-current="true">
+        <div class="tool-top"><span class="tool-num">01</span><span class="tool-badge">On this page ↓</span></div>
+        <h3>Invoice Generator</h3>
+        <p class="tool-desc">Clean, print-ready invoices with tax, six currencies and your logo — live preview, no watermark, no account.</p>
+        <span class="tool-go">Jump to generator <span class="arrow" aria-hidden="true">↓</span></span>
+      </a>
+      <a class="tool-card" href="rate-calculator.html">
+        <div class="tool-top"><span class="tool-num">02</span><span class="tool-badge">Free tool</span></div>
+        <h3>Hourly &amp; Day Rate Calculator</h3>
+        <p class="tool-desc">Work backwards from the take-home pay you want to the minimum hourly and day rate you should charge.</p>
+        <span class="tool-go">Open calculator <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+      <a class="tool-card" href="tax-estimator.html">
+        <div class="tool-top"><span class="tool-num">03</span><span class="tool-badge">Free tool</span></div>
+        <h3>Quarterly Tax Reserve Estimator</h3>
+        <p class="tool-desc">See what to set aside from this quarter's income — and what is actually safe to spend — in one glance.</p>
+        <span class="tool-go">Open estimator <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 01 Invoice generator -->
+  <section class="tool-section container" id="invoice-generator" aria-labelledby="inv-title">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <div>
+        <h2 id="inv-title">Free Invoice Generator</h2>
+        <p>Edit on the left — the sheet on the right updates as you type. Add your logo, tax and payment notes, then hit Print / Save as PDF. Only the invoice is printed.</p>
+      </div>
+    </div>
+
+    <div class="invoice-workspace">
+      <!-- Editor -->
+      <div class="editor-card">
+        <div class="editor-body">
+          <section class="fieldset" aria-labelledby="fs-biz">
+            <h3 class="fieldset-title" id="fs-biz"><span>Your business</span><span class="step">01</span></h3>
+            <div class="field">
+              <label for="bizName">Business or your name</label>
+              <input id="bizName" type="text" autocomplete="organization" placeholder="Northline Design Studio" maxlength="80">
+            </div>
+            <div class="field">
+              <label for="bizEmail">Email <span class="opt">(optional)</span></label>
+              <input id="bizEmail" type="email" autocomplete="email" placeholder="hello@yourstudio.com" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="bizAddress">Address <span class="opt">(optional)</span></label>
+              <textarea id="bizAddress" rows="2" placeholder="Street address&#10;City, State ZIP" maxlength="300"></textarea>
+            </div>
+            <div class="logo-row">
+              <label class="btn btn-secondary btn-sm file-btn" for="logoInput">Upload logo<input id="logoInput" class="sr-only" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"></label>
+              <button id="logoRemove" type="button" class="btn btn-ghost btn-sm" hidden>Remove logo</button>
+              <span class="hint" id="logoHint">PNG, JPG or SVG · stays on your device</span>
+            </div>
+          </section>
+
+          <section class="fieldset" aria-labelledby="fs-client">
+            <h3 class="fieldset-title" id="fs-client"><span>Bill to</span><span class="step">02</span></h3>
+            <div class="field">
+              <label for="clientName">Client or company</label>
+              <input id="clientName" type="text" autocomplete="off" placeholder="Acme Retail Co." maxlength="80">
+            </div>
+            <div class="field">
+              <label for="clientEmail">Client email <span class="opt">(optional)</span></label>
+              <input id="clientEmail" type="email" autocomplete="off" placeholder="accounts@client.com" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="clientAddress">Client address <span class="opt">(optional)</span></label>
+              <textarea id="clientAddress" rows="2" placeholder="Street address&#10;City, State ZIP" maxlength="300"></textarea>
+            </div>
+          </section>
+
+          <section class="fieldset" aria-labelledby="fs-meta">
+            <h3 class="fieldset-title" id="fs-meta"><span>Invoice details</span><span class="step">03</span></h3>
+            <div class="field-row field-row--meta">
+              <div class="field">
+                <label for="invNumber">Invoice number</label>
+                <input id="invNumber" type="text" placeholder="INV-001" maxlength="30">
+              </div>
+              <div class="field">
+                <label for="currency">Currency</label>
+                <select id="currency">
+                  <option value="USD">USD $</option>
+                  <option value="EUR">EUR €</option>
+                  <option value="GBP">GBP £</option>
+                  <option value="CAD">CAD CA$</option>
+                  <option value="AUD">AUD A$</option>
+                  <option value="JPY">JPY ¥</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="issueDate">Issue date</label>
+                <input id="issueDate" type="date">
+              </div>
+              <div class="field">
+                <label for="dueDate">Due date</label>
+                <input id="dueDate" type="date">
+              </div>
+            </div>
+          </section>
+
+          <section class="fieldset" aria-labelledby="fs-items">
+            <h3 class="fieldset-title" id="fs-items"><span>Line items</span><span class="step">04</span></h3>
+            <div id="itemsList"></div>
+            <button type="button" id="addItemBtn" class="btn-add"><span aria-hidden="true">＋</span> Add line item</button>
+          </section>
+
+          <section class="fieldset" aria-labelledby="fs-tax">
+            <h3 class="fieldset-title" id="fs-tax"><span>Tax &amp; notes</span><span class="step">05</span></h3>
+            <div class="field-row field-row--meta">
+              <div class="field">
+                <label for="taxLabel">Tax label</label>
+                <input id="taxLabel" type="text" placeholder="Tax / VAT / GST" maxlength="24">
+              </div>
+              <div class="field">
+                <label for="taxRate">Rate</label>
+                <div class="input-affix input-affix--suffix">
+                  <input id="taxRate" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="0" aria-label="Tax rate percent">
+                  <span class="affix">%</span>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="notes">Payment notes <span class="opt">(optional)</span></label>
+              <textarea id="notes" rows="3" placeholder="Payment due within 14 days.&#10;Bank transfer or card — details on request." maxlength="500"></textarea>
+            </div>
+          </section>
+        </div>
+
+        <div class="editor-actions">
+          <button type="button" id="printBtn" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print / Save as PDF
+          </button>
+          <button type="button" id="sampleBtn" class="btn btn-secondary btn-sm">Load sample</button>
+          <button type="button" id="blankBtn" class="btn btn-ghost btn-sm">Start blank</button>
+          <span class="autosave" id="autosaveStatus">Draft stays in this browser</span>
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div class="preview-pane" aria-label="Invoice preview">
+        <div class="preview-bar">
+          <span class="preview-label">Live preview</span>
+          <span class="preview-chip">A4 · print ready · no watermark</span>
+        </div>
+        <div class="paper-stage">
+          <article class="paper" id="invoicePaper" aria-label="Invoice preview">
+            <header class="paper-head">
+              <div class="paper-brand">
+                <img class="paper-logo" id="pvLogo" alt="Business logo" hidden>
+                <p class="paper-biz-name" id="pvBizName">Your business name</p>
+                <p class="paper-biz-meta" id="pvBizMeta"></p>
+              </div>
+              <div class="paper-title-wrap">
+                <p class="paper-title">Invoice</p>
+                <p class="paper-meta">
+                  <span>No. <strong id="pvNumber">INV-001</strong></span><br>
+                  <span>Issued <strong id="pvIssue">—</strong></span><br>
+                  <span>Due <strong id="pvDue">—</strong></span>
+                </p>
+              </div>
+            </header>
+
+            <div class="paper-parties">
+              <div>
+                <p class="paper-label">Billed to</p>
+                <p class="paper-client-name" id="pvClientName">Client name</p>
+                <p class="paper-client-meta" id="pvClientMeta"></p>
+              </div>
+              <div class="paper-due">
+                <p class="paper-label">Amount due</p>
+                <p class="paper-due-value" id="pvDueBig">$0.00</p>
+              </div>
+            </div>
+
+            <table class="paper-table" aria-label="Invoice line items">
+              <thead>
+                <tr>
+                  <th scope="col">Description</th>
+                  <th scope="col" class="num">Qty</th>
+                  <th scope="col" class="num">Rate</th>
+                  <th scope="col" class="num">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="pvItems"></tbody>
+            </table>
+
+            <div class="paper-totals">
+              <div class="total-row"><span>Subtotal</span><span class="val" id="pvSubtotal">$0.00</span></div>
+              <div class="total-row" id="pvTaxRow"><span id="pvTaxLabel">Tax</span><span class="val" id="pvTax">$0.00</span></div>
+              <div class="total-row grand"><span>Total due</span><span class="val" id="pvTotal">$0.00</span></div>
+            </div>
+
+            <p class="paper-notes" id="pvNotes"></p>
+
+            <footer class="paper-foot">
+              <span>Invoice <span id="pvFootNumber">INV-001</span></span>
+              <span>Made with SolvikDesk Free Invoice Generator</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contextual (non-intrusive) upsell -->
+    <aside class="upsell" aria-label="FreelanceOS 2027 upgrade">
+      <div class="upsell-copy">
+        <p class="upsell-kicker">From SolvikDesk</p>
+        <p class="upsell-text"><strong>Outgrown single invoices?</strong> Upgrade to <strong>FreelanceOS 2027</strong> — Excel/Sheets Tracker (Blank + Demo) + Quarterly Tax Engine + Accountant Pack + Overdue Scripts. Launch offer <strong data-price-launch>$24</strong> (Reg. <span class="was" data-price-regular>$39</span>, code <code data-promo>LAUNCH24</code>).</p>
+      </div>
+      <a class="btn btn-primary" data-gumroad href="https://solvikdesk.gumroad.com/l/freelance-os-2027" target="_blank" rel="noopener">See FreelanceOS 2027 <span aria-hidden="true">→</span></a>
+    </aside>
+  </section>
+
+  <!-- Editorial / SEO -->
+  <section class="editorial container" aria-labelledby="why-title">
+    <div class="editorial-grid">
+      <div class="prose">
+        <h2 id="why-title">Why use a browser-only invoice generator?</h2>
+        <p>Most “free” invoice tools ask for an account, stamp a watermark on your work, or push your client list to a server you’ll never see. This one does none of that. <strong>Every field you type stays in this browser</strong> — and if you come back later, your draft is still here, saved locally on your own device. Close the tab and nothing was sent anywhere.</p>
+        <p>It was built for freelancers, studios and solo consultants who want a clean, professional invoice without another subscription: six currencies (USD, EUR, GBP, CAD, AUD, JPY), any tax or VAT rate, an optional logo, unlimited line items, and a sheet that prints exactly as it looks on screen.</p>
+
+        <h3>What the free Lite generator includes</h3>
+        <ul>
+          <li><strong>Live A4 invoice preview</strong> that updates as you type</li>
+          <li><strong>Your logo, business details and payment notes</strong></li>
+          <li><strong>Unlimited line items</strong> with quantity × rate</li>
+          <li><strong>Any tax / VAT / GST label and rate</strong>, six currencies</li>
+          <li><strong>One click: Print or Save as PDF</strong> — no watermark, no cover page</li>
+          <li><strong>Local draft autosave</strong> in this browser — never uploaded</li>
+          <li><strong>Responsive</strong> on desktop and mobile, works offline once loaded</li>
+        </ul>
+
+        <h3>When you’ll want FreelanceOS 2027</h3>
+        <p>This Lite tool is made for one invoice at a time. Once you’re invoicing every week, you also need to know who paid, what you spent and what to set aside for tax. <strong>FreelanceOS 2027</strong> is the full one-time kit: an Excel/Sheets tracker (blank + demo), a quarterly tax engine, an accountant-ready pack and overdue follow-up scripts. It works offline, needs no subscription, and lives next to this free generator.</p>
+      </div>
+
+      <div class="compare-wrap">
+        <p class="compare-title">Free Lite vs. FreelanceOS 2027</p>
+        <table class="compare">
+          <thead>
+            <tr><th scope="col">What you get</th><th scope="col">Free Lite</th><th scope="col" class="col-paid">FreelanceOS 2027</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Single print-ready invoice</td><td><span class="yes" aria-label="Included">✓</span></td><td class="col-paid"><span class="yes" aria-label="Included">✓</span></td></tr>
+            <tr><td>Logo, tax / VAT and 6 currencies</td><td><span class="yes" aria-label="Included">✓</span></td><td class="col-paid"><span class="yes" aria-label="Included">✓</span></td></tr>
+            <tr><td>Draft saved in your browser</td><td><span class="yes" aria-label="Included">✓</span></td><td class="col-paid"><span class="yes" aria-label="Included">✓</span></td></tr>
+            <tr><td>Invoice log (Paid / Pending / Overdue)</td><td><span class="no" aria-label="Not included">—</span></td><td class="col-paid"><span class="yes" aria-label="Included">✓</span></td></tr>
+            <tr><td>Client directory &amp; payment terms</td><td><span class="no" aria-label="Not included">—</span></td><td class="col-paid"><span class="yes" aria-label="Included">✓</span></td></tr>
+            <tr><td>12-month income, expense &amp; profit tracker</td><td><span class="no" aria-label="Not included">—</span></td><td class="col-paid"><span class="yes" aria-label="Included">✓</span></td></tr>
+            <tr><td>Quarterly tax reserve engine</td><td><span class="no" aria-label="Not included">—</span></td><td class="col-paid"><span class="yes" aria-label="Included">✓</span></td></tr>
+            <tr><td>Accountant-ready summary pack</td><td><span class="no" aria-label="Not included">—</span></td><td class="col-paid"><span class="yes" aria-label="Included">✓</span></td></tr>
+            <tr><td>Overdue invoice follow-up scripts</td><td><span class="no" aria-label="Not included">—</span></td><td class="col-paid"><span class="yes" aria-label="Included">✓</span></td></tr>
+          </tbody>
+        </table>
+        <p class="compare-note">FreelanceOS 2027 is a one-time purchase — launch offer <strong data-price-launch>$24</strong> (Reg. <span data-price-regular>$39</span>, code <code data-promo>LAUNCH24</code>). <a data-gumroad href="https://solvikdesk.gumroad.com/l/freelance-os-2027" target="_blank" rel="noopener">See what’s inside →</a></p>
+      </div>
+    </div>
+
+    <div class="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <span class="section-num">FAQ</span>
+        <div><h2 id="faq-title">Invoice generator — common questions</h2></div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Is this invoice generator really free?</summary>
+          <p class="faq-a">Yes. The Lite generator is free to use for your own business invoices — no account, no watermark, no trial and no card. The optional FreelanceOS 2027 tracker kit is a separate one-time purchase and is never required to use this page.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where is my invoice data stored?</summary>
+          <p class="faq-a">Only in this browser. Fields autosave to your device’s local storage so your draft survives a refresh; nothing is uploaded and there are no cookies, analytics or third-party scripts. Clearing this site’s data in your browser removes the draft.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I save the invoice as a PDF?</summary>
+          <p class="faq-a">Click <strong>Print / Save as PDF</strong> and choose <strong>Save as PDF</strong> (or <em>Microsoft Print to PDF</em> on Windows) as the destination. The print stylesheet hides everything except the invoice sheet, so you get a clean single-page PDF with no website header or buttons.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use it for VAT, GST or sales tax?</summary>
+          <p class="faq-a">Yes. Type any label (Tax, VAT, GST, Sales tax) and the rate that applies. Tax is calculated on the subtotal and shown as its own line. Rules vary by country, so confirm what applies to your business with your tax authority or accountant.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does anything leave my browser?</summary>
+          <p class="faq-a">No. The page has zero external APIs and zero tracking, and the fonts are bundled locally. The only network request is the page itself, plus the Gumroad link if you choose to click it.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What currencies are supported?</summary>
+          <p class="faq-a">USD, EUR, GBP, CAD, AUD and JPY. Amounts are formatted in each currency’s standard style, including zero-decimal Japanese yen.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="SolvikDesk Free Tools — home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#18181B"/><rect x="7" y="7.5" width="4" height="17" rx="1.2" fill="#4F46E5"/><rect x="14" y="9" width="11.5" height="2.6" rx="1.3" fill="#FAFAFA"/><rect x="14" y="14.7" width="8.5" height="2.6" rx="1.3" fill="#FAFAFA" opacity=".85"/><rect x="14" y="20.4" width="6" height="2.6" rx="1.3" fill="#FAFAFA" opacity=".7"/></svg>
+          <span class="brand-name">SolvikDesk</span>
+        </a>
+        <p>Free, private, browser-only finance tools for freelancers.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html" aria-current="page">Invoice Generator</a>
+        <a href="rate-calculator.html">Hourly Rate Calculator</a>
+        <a href="tax-estimator.html">Quarterly Tax Estimator</a>
+        <a href="guides/index.html">Guides</a>
+      </nav>
+    </div>
+    <div class="disclaimer">
+      <p><strong>Disclaimer:</strong> SolvikDesk free tools are for general planning and estimation only — <strong>not tax, legal, or financial advice</strong>. Calculations are rough estimates for your own planning; verify rates, thresholds and filing rules with a licensed professional or your local tax authority before filing, pricing or making financial decisions.</p>
+      <p class="footer-meta"><span>© <span data-year>2026</span> SolvikDesk. All rights reserved.</span><span>100% client-side — no accounts, no cookies, no analytics, no uploads.</span></p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'solvikdesk.invoice.lite.v1';
+  var ZERO_DECIMAL = { JPY: true };
+  var CURRENCIES = { USD: 1, EUR: 1, GBP: 1, CAD: 1, AUD: 1, JPY: 1 };
+
+  function $(id) { return document.getElementById(id); }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function money(amount, currency) {
+    var cur = CURRENCIES[currency] ? currency : 'USD';
+    var n = isFinite(amount) ? amount : 0;
+    try {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency', currency: cur, currencyDisplay: 'symbol',
+        minimumFractionDigits: ZERO_DECIMAL[cur] ? 0 : 2,
+        maximumFractionDigits: ZERO_DECIMAL[cur] ? 0 : 2
+      }).format(n);
+    } catch (e) {
+      return cur + ' ' + n.toFixed(2);
+    }
+  }
+  function isoDate(d) {
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+  function todayPlus(days) { var d = new Date(); d.setDate(d.getDate() + days); return isoDate(d); }
+  function prettyDate(iso) {
+    if (!iso) return '—';
+    var p = String(iso).split('-');
+    if (p.length !== 3) return iso;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    if (isNaN(d.getTime())) return iso;
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+  function qtyText(q) {
+    if (!isFinite(q)) return '0';
+    return Number.isInteger(q) ? q.toLocaleString('en-US') : q.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  }
+  function rateText(r) { return String(parseFloat(r.toFixed(2))); }
+
+  /* ---------- default states ---------- */
+  function sampleState() {
+    return {
+      business: {
+        name: 'Northline Design Studio',
+        email: 'studio@northline.example',
+        address: '14 Foundry Lane, Suite 2B\nPortland, OR 97209',
+        logo: ''
+      },
+      client: {
+        name: 'Acme Retail Co.',
+        email: 'accounts@acmeretail.example',
+        address: '500 Market Street\nSan Francisco, CA 94105'
+      },
+      meta: { number: 'INV-0042', issueDate: todayPlus(0), dueDate: todayPlus(14), currency: 'USD' },
+      items: [
+        { desc: 'Website redesign — discovery & wireframes', qty: 1, rate: 1800 },
+        { desc: 'UI design — 5 core pages (desktop + mobile)', qty: 1, rate: 1450 },
+        { desc: 'Design system handoff & developer support', qty: 6, rate: 95 }
+      ],
+      taxLabel: 'Tax',
+      taxRate: 8,
+      notes: 'Payment due within 14 days of the issue date.\nBank transfer or card — details on request.'
+    };
+  }
+  function blankState() {
+    return {
+      business: { name: '', email: '', address: '', logo: '' },
+      client: { name: '', email: '', address: '' },
+      meta: { number: 'INV-001', issueDate: todayPlus(0), dueDate: todayPlus(14), currency: 'USD' },
+      items: [{ desc: '', qty: 1, rate: 0 }],
+      taxLabel: 'Tax',
+      taxRate: 0,
+      notes: ''
+    };
+  }
+
+  function normalize(s) {
+    function str(v, fb) { return typeof v === 'string' ? v : (fb || ''); }
+    var b = blankState();
+    var rawItems = Array.isArray(s.items) ? s.items.slice(0, 80) : [];
+    var items = rawItems.map(function (it) {
+      it = it || {};
+      return { desc: str(it.desc), qty: num(it.qty), rate: num(it.rate) };
+    });
+    if (!items.length) items = [{ desc: '', qty: 1, rate: 0 }];
+    var biz = (s.business && typeof s.business === 'object') ? s.business : {};
+    var cli = (s.client && typeof s.client === 'object') ? s.client : {};
+    var meta = (s.meta && typeof s.meta === 'object') ? s.meta : {};
+    return {
+      business: { name: str(biz.name), email: str(biz.email), address: str(biz.address), logo: str(biz.logo) },
+      client: { name: str(cli.name), email: str(cli.email), address: str(cli.address) },
+      meta: {
+        number: str(meta.number, b.meta.number),
+        issueDate: str(meta.issueDate, b.meta.issueDate),
+        dueDate: str(meta.dueDate, b.meta.dueDate),
+        currency: CURRENCIES[meta.currency] ? meta.currency : 'USD'
+      },
+      items: items,
+      taxLabel: str(s.taxLabel, b.taxLabel),
+      taxRate: num(s.taxRate),
+      notes: str(s.notes)
+    };
+  }
+
+  function loadState() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return null;
+      return normalize(parsed);
+    } catch (e) { return null; }
+  }
+  function saveState(silent) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (!silent) setAutosaveText(true);
+    } catch (e) {
+      setAutosaveText(false, true);
+    }
+  }
+
+  var restoredFromStorage = false;
+  var loadedState = loadState();
+  if (loadedState) restoredFromStorage = true;
+  var state = loadedState || sampleState();
+  var toastTimer = null;
+
+  function showToast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-visible'); }, 2400);
+  }
+
+  function setAutosaveText(ok, failed) {
+    var el = $('autosaveStatus');
+    if (!el) return;
+    if (failed) { el.textContent = 'Could not save locally (storage full or blocked)'; return; }
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2, '0');
+    var mm = String(now.getMinutes()).padStart(2, '0');
+    el.textContent = 'Draft saved in this browser · ' + hh + ':' + mm;
+  }
+
+  /* ---------- render: form from state ---------- */
+  function renderForm() {
+    $('bizName').value = state.business.name;
+    $('bizEmail').value = state.business.email;
+    $('bizAddress').value = state.business.address;
+    $('clientName').value = state.client.name;
+    $('clientEmail').value = state.client.email;
+    $('clientAddress').value = state.client.address;
+    $('invNumber').value = state.meta.number;
+    $('issueDate').value = state.meta.issueDate;
+    $('dueDate').value = state.meta.dueDate;
+    $('currency').value = state.meta.currency;
+    $('taxLabel').value = state.taxLabel;
+    $('taxRate').value = state.taxRate === 0 ? '' : rateText(state.taxRate);
+    $('notes').value = state.notes;
+    $('logoInput').value = '';
+    renderLogoUI();
+    renderItemRows();
+  }
+
+  function renderLogoUI() {
+    var hasLogo = !!state.business.logo;
+    $('logoRemove').hidden = !hasLogo;
+    $('logoHint').textContent = hasLogo ? 'Logo added · stays on your device' : 'PNG, JPG or SVG · stays on your device';
+  }
+
+  function renderItemRows(focusIndex) {
+    var list = $('itemsList');
+    var html = '';
+    var cur = state.meta.currency;
+    state.items.forEach(function (it, i) {
+      var n = i + 1;
+      var amt = num(it.qty) * num(it.rate);
+      html += '<div class="item-row" data-idx="' + i + '">' +
+        '<input class="item-desc" type="text" data-field="desc" aria-label="Item ' + n + ' description" placeholder="Describe the work or product…" maxlength="160" value="' + esc(it.desc) + '">' +
+        '<label class="item-field"><span class="mini-label">Qty</span><input class="item-qty" type="number" data-field="qty" inputmode="decimal" step="any" min="0" aria-label="Item ' + n + ' quantity" placeholder="1" value="' + esc(qtyText(num(it.qty))) + '"></label>' +
+        '<label class="item-field"><span class="mini-label">Rate</span><input class="item-rate" type="number" data-field="rate" inputmode="decimal" step="any" min="0" aria-label="Item ' + n + ' rate" placeholder="0" value="' + esc(rateText(num(it.rate))) + '"></label>' +
+        '<div class="item-field"><span class="mini-label">Amount</span><output class="item-amount" aria-label="Item ' + n + ' amount">' + esc(money(amt, cur)) + '</output></div>' +
+        '<button type="button" class="icon-btn item-remove" aria-label="Remove item ' + n + '" title="Remove item">×</button>' +
+        '</div>';
+    });
+    list.innerHTML = html;
+    if (typeof focusIndex === 'number') {
+      var row = list.querySelector('.item-row[data-idx="' + focusIndex + '"] .item-desc');
+      if (row) row.focus();
+    }
+  }
+
+  function renderItemAmounts() {
+    var cur = state.meta.currency;
+    var rows = $('itemsList').querySelectorAll('.item-row');
+    rows.forEach(function (row) {
+      var idx = +row.getAttribute('data-idx');
+      var it = state.items[idx];
+      if (!it) return;
+      row.querySelector('.item-amount').textContent = money(num(it.qty) * num(it.rate), cur);
+    });
+  }
+
+  /* ---------- render: preview ---------- */
+  function renderPreview() {
+    var cur = state.meta.currency;
+    var subtotal = 0;
+    state.items.forEach(function (it) { subtotal += num(it.qty) * num(it.rate); });
+    var taxRate = num(state.taxRate);
+    if (!isFinite(taxRate) || taxRate < 0) taxRate = 0;
+    var tax = subtotal * taxRate / 100;
+    var total = subtotal + tax;
+
+    // Business
+    var bizName = (state.business.name || '').trim();
+    $('pvBizName').textContent = bizName || 'Your business name';
+    $('pvBizName').classList.toggle('is-empty', !bizName);
+    var bizMeta = [(state.business.email || '').trim(), (state.business.address || '').trim()].filter(Boolean).join('\n');
+    $('pvBizMeta').textContent = bizMeta;
+    $('pvBizMeta').hidden = !bizMeta;
+
+    // Logo
+    var logo = $('pvLogo');
+    if (state.business.logo) {
+      if (logo.getAttribute('src') !== state.business.logo) logo.src = state.business.logo;
+      logo.hidden = false;
+    } else {
+      logo.hidden = true;
+      logo.removeAttribute('src');
+    }
+
+    // Client
+    var clName = (state.client.name || '').trim();
+    $('pvClientName').textContent = clName || 'Client name';
+    $('pvClientName').classList.toggle('is-empty', !clName);
+    var clMeta = [(state.client.email || '').trim(), (state.client.address || '').trim()].filter(Boolean).join('\n');
+    $('pvClientMeta').textContent = clMeta;
+    $('pvClientMeta').hidden = !clMeta;
+
+    // Meta
+    var invNo = (state.meta.number || '').trim() || '—';
+    $('pvNumber').textContent = invNo;
+    $('pvFootNumber').textContent = invNo;
+    $('pvIssue').textContent = prettyDate(state.meta.issueDate);
+    $('pvDue').textContent = prettyDate(state.meta.dueDate);
+
+    // Line items
+    var shown = state.items.filter(function (it) {
+      return (it.desc || '').trim() !== '' || num(it.qty) * num(it.rate) !== 0;
+    });
+    var rowsHtml = '';
+    if (!shown.length) {
+      rowsHtml = '<tr><td class="desc is-empty" colspan="4">Your line items will appear here — add a description, quantity and rate.</td></tr>';
+    } else {
+      shown.forEach(function (it) {
+        var d = (it.desc || '').trim();
+        rowsHtml += '<tr>' +
+          '<td class="desc' + (d ? '' : ' is-empty') + '">' + (d ? esc(d) : 'Untitled item') + '</td>' +
+          '<td class="qty num">' + esc(qtyText(num(it.qty))) + '</td>' +
+          '<td class="rate num">' + esc(money(num(it.rate), cur)) + '</td>' +
+          '<td class="amt num">' + esc(money(num(it.qty) * num(it.rate), cur)) + '</td>' +
+          '</tr>';
+      });
+    }
+    $('pvItems').innerHTML = rowsHtml;
+
+    // Totals
+    $('pvSubtotal').textContent = money(subtotal, cur);
+    $('pvTaxRow').hidden = !(taxRate > 0);
+    $('pvTaxLabel').textContent = ((state.taxLabel || '').trim() || 'Tax') + ' (' + rateText(taxRate) + '%)';
+    $('pvTax').textContent = money(tax, cur);
+    $('pvTotal').textContent = money(total, cur);
+    $('pvDueBig').textContent = money(total, cur);
+
+    // Notes
+    var notes = (state.notes || '').trim();
+    $('pvNotes').textContent = notes;
+    $('pvNotes').hidden = !notes;
+  }
+
+  /* ---------- state <-> form sync ---------- */
+  function syncFormToState() {
+    state.business.name = $('bizName').value;
+    state.business.email = $('bizEmail').value;
+    state.business.address = $('bizAddress').value;
+    state.client.name = $('clientName').value;
+    state.client.email = $('clientEmail').value;
+    state.client.address = $('clientAddress').value;
+    state.meta.number = $('invNumber').value;
+    state.meta.issueDate = $('issueDate').value;
+    state.meta.dueDate = $('dueDate').value;
+    state.meta.currency = $('currency').value;
+    state.taxLabel = $('taxLabel').value;
+    state.taxRate = num($('taxRate').value);
+    state.notes = $('notes').value;
+    state.items = [];
+    $('itemsList').querySelectorAll('.item-row').forEach(function (row) {
+      state.items.push({
+        desc: row.querySelector('.item-desc').value,
+        qty: num(row.querySelector('.item-qty').value),
+        rate: num(row.querySelector('.item-rate').value)
+      });
+    });
+    if (!state.items.length) state.items = [{ desc: '', qty: 1, rate: 0 }];
+  }
+
+  function hasContent() {
+    if ((state.business.name || '').trim()) return true;
+    if ((state.client.name || '').trim()) return true;
+    return state.items.some(function (it) { return (it.desc || '').trim() !== '' || num(it.qty) * num(it.rate) !== 0; });
+  }
+  function isPristineSample() {
+    return JSON.stringify(state) === JSON.stringify(sampleState());
+  }
+
+  /* ---------- events ---------- */
+  var editor = document.querySelector('.editor-card');
+  editor.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (t.id === 'logoInput') return;
+    syncFormToState();
+    renderItemAmounts();
+    renderPreview();
+    saveState();
+  });
+  editor.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t.id === 'logoInput') return;
+    syncFormToState();
+    renderItemAmounts();
+    renderPreview();
+    saveState();
+  });
+
+  $('itemsList').addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.item-remove');
+    if (!btn) return;
+    var row = btn.closest('.item-row');
+    if (!row) return;
+    var idx = +row.getAttribute('data-idx');
+    syncFormToState();
+    state.items.splice(idx, 1);
+    if (!state.items.length) state.items = [{ desc: '', qty: 1, rate: 0 }];
+    renderItemRows();
+    renderPreview();
+    saveState();
+  });
+
+  $('addItemBtn').addEventListener('click', function () {
+    syncFormToState();
+    state.items.push({ desc: '', qty: 1, rate: 0 });
+    renderItemRows(state.items.length - 1);
+    renderPreview();
+    saveState();
+  });
+
+  $('logoInput').addEventListener('change', function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var okTypes = ['image/png', 'image/jpeg', 'image/svg+xml', 'image/webp'];
+    if (okTypes.indexOf(file.type) === -1) {
+      showToast('Please choose a PNG, JPG, SVG or WebP image.');
+      ev.target.value = '';
+      return;
+    }
+    if (file.size > 1024 * 1024) {
+      showToast('Logo must be under 1 MB.');
+      ev.target.value = '';
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      state.business.logo = typeof reader.result === 'string' ? reader.result : '';
+      renderLogoUI();
+      renderPreview();
+      saveState();
+      showToast('Logo added — it never leaves this device.');
+    };
+    reader.onerror = function () { showToast('Could not read that image — try another file.'); };
+    reader.readAsDataURL(file);
+  });
+
+  $('logoRemove').addEventListener('click', function () {
+    state.business.logo = '';
+    $('logoInput').value = '';
+    renderLogoUI();
+    renderPreview();
+    saveState();
+  });
+
+  $('sampleBtn').addEventListener('click', function () {
+    syncFormToState();
+    if (hasContent() && !isPristineSample()) {
+      if (!window.confirm('Replace the current invoice with sample data?')) return;
+    }
+    state = sampleState();
+    renderForm();
+    renderPreview();
+    saveState();
+    showToast('Sample invoice loaded.');
+  });
+
+  $('blankBtn').addEventListener('click', function () {
+    syncFormToState();
+    if (hasContent()) {
+      if (!window.confirm('Clear this invoice and start from a blank form? Your current draft in this browser will be replaced.')) return;
+    }
+    state = blankState();
+    renderForm();
+    renderPreview();
+    saveState();
+    showToast('Blank invoice ready.');
+  });
+
+  // Print: only #invoicePaper is printed (see @media print in styles.css)
+  var prevTitle = null;
+  $('printBtn').addEventListener('click', function () {
+    syncFormToState();
+    renderPreview();
+    prevTitle = document.title;
+    var no = (state.meta.number || '').trim() || 'Invoice';
+    document.title = no + ' — Invoice';
+    window.print();
+  });
+  window.addEventListener('afterprint', function () {
+    if (prevTitle !== null) { document.title = prevTitle; prevTitle = null; }
+  });
+
+  /* ---------- boot ---------- */
+  renderForm();
+  renderPreview();
+  if (restoredFromStorage) {
+    $('autosaveStatus').textContent = 'Draft restored from this browser';
+  }
+})();
+</script>
+</body>
+</html>

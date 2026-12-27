@@ -1,19 +1,20 @@
 /* ══════════════════════════════════════════════════════════════════════
    SolvikDesk Free Tools — THE ONE CONFIG BLOCK TO EDIT
    ──────────────────────────────────────────────────────────────────────
-   After the Gumroad store signup, replace CONFIG.gumroadUrl with your
-   live product URL. Every CTA link, price and promo code across all
-   three pages is populated from this single block at runtime — nothing
-   else in the HTML needs to change.
+   Store: Polar (polar.sh) — SolvikDesk organization, LIVE checkout.
+   Replace CONFIG.checkoutUrl if the checkout link ever changes. Every
+   CTA link, price and promo code across all pages is populated from
+   this single block at runtime — nothing else in the HTML needs to change.
 
-   PLACEHOLDER URL (ready to swap):
-     https://solvikdesk.gumroad.com/l/freelance-os-2027
+   LIVE Polar checkout link (regular $39 · LAUNCH24 = $24):
+     https://buy.polar.sh/polar_cl_715Qgvx0emaWNIWtZNILdkzhWgr2QflFcEjjM3fYRwB
    ══════════════════════════════════════════════════════════════════════ */
 window.CONFIG = {
-  gumroadUrl: 'https://solvikdesk.gumroad.com/l/freelance-os-2027', // ← PLACEHOLDER: swap after Gumroad signup
+  checkoutUrl: 'https://buy.polar.sh/polar_cl_715Qgvx0emaWNIWtZNILdkzhWgr2QflFcEjjM3fYRwB', // Polar LIVE checkout link
   promoCode: 'LAUNCH24',
+  promoAutoApply: true, // appends ?discount_code=LAUNCH24 so the $24 launch price shows on checkout
   launchPrice: 24,
   regularPrice: 39,
   productName: 'FreelanceOS 2027',
-  siteUrl: 'https://solvikdesk.github.io/solvikdesk-tools/' // ← swap if GitHub username or repo name differs
+  siteUrl: 'https://solvikdesk.github.io/solvikdesk-tools/'
 };

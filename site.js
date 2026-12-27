@@ -4,9 +4,13 @@
 (function () {
   'use strict';
   var C = window.CONFIG || {};
-  var url = C.gumroadUrl || 'https://solvikdesk.gumroad.com/l/freelance-os-2027';
+  var url = C.checkoutUrl || 'https://buy.polar.sh/polar_cl_715Qgvx0emaWNIWtZNILdkzhWgr2QflFcEjjM3fYRwB';
 
-  document.querySelectorAll('a[data-gumroad]').forEach(function (a) {
+  if (C.promoAutoApply !== false && C.promoCode) {
+    url += (url.indexOf('?') < 0 ? '?' : '&') + 'discount_code=' + encodeURIComponent(C.promoCode);
+  }
+
+  document.querySelectorAll('a[data-checkout], a[data-gumroad]').forEach(function (a) {
     a.setAttribute('href', url);
   });
   if (C.launchPrice != null) {

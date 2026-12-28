@@ -463,6 +463,22 @@ h1, h2, h3, h4, p { margin-top: 0; }
 }
 .upsell-text .was { color: var(--muted); }
 .upsell .btn { flex: none; }
+/* Launch cap badge — reflects the real Polar discount limits (first 20 buyers) */
+.cap-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-left: 8px; padding: 3px 9px 3px 8px;
+  font-family: var(--mono); font-size: 10px; font-weight: 700; line-height: 1.35;
+  letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+  color: var(--accent-600); background: #FFFFFF;
+  border: 1px solid var(--accent-line); border-radius: 999px;
+  vertical-align: middle;
+}
+.cap-badge::before {
+  content: ""; width: 5px; height: 5px; border-radius: 50%;
+  background: currentColor; flex: none;
+}
+.cap-badge--teal { color: #0E3B32; border-color: #CBDCD6; }
+.compare-note .cap-badge { margin-left: 0; margin-right: 5px; }
 
 /* ---------- Editorial SEO content ---------- */
 .editorial { padding: clamp(44px, 6vw, 72px) 0 8px; }
